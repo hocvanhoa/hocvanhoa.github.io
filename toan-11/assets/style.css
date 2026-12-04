@@ -6,3 +6,6 @@
 @media print{header,.side,.actions,.learned,.quiz-buttons,.viz-controls,.timerbar,.footer,.self-score,.skip{display:none!important}body{background:#fff;font-size:11pt}.hero{background:#fff!important;color:#111;border:1px solid #bbb;padding:12px}.hero p,.eyebrow{color:#333}.hero:after{display:none}main{padding:0;max-width:none}.layout{display:block}.tile,.panel,.lesson,.question,.work{box-shadow:none;break-inside:avoid}.section{margin-top:18px}.question .feedback[hidden]{display:none!important}a{color:#111}details:not([open])>:not(summary){display:none}.stats{display:none}}
 
 [hidden]{display:none!important}
+
+/* V2: exam library and topic feedback */
+.exam-level{margin-top:2rem;scroll-margin-top:5rem}.exam-level>h3{font-size:1.25rem;margin-bottom:.4rem}.exam-overview{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}.topic-report{margin-top:1rem}.topic-report h3{margin-top:0}.topic-report-row{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #dce5f1}.topic-report-row:last-child{border-bottom:none}.topic-report-row a{font-weight:600}.topic-report[hidden]{display:none!important}@media print{.topic-report,.exam-overview{display:none!important}}

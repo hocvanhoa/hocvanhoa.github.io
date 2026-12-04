@@ -19,7 +19,9 @@ Mở bằng file:// có thể không lưu localStorage ổn định tùy trình 
 5 chuyên đề đã trao đổi: lượng giác; dãy số và cấp số; giới hạn và liên tục; quan hệ song song; thống kê ghép nhóm.
 - 36 bài học: kiến thức, dạng toán, quy trình, ví dụ, lỗi sai.
 - 60 trắc nghiệm cuối chương và 20 bài tự luận theo chương.
-- 2 đề tổng hợp độc lập, mỗi đề 10 trắc nghiệm và 5 tự luận.
+- 10 đề tổng hợp độc lập (3 nền tảng, 4 thông hiểu – vận dụng, 3 vận dụng cao), mỗi đề 10 trắc nghiệm và 5 tự luận. Tổng cộng 100 trắc nghiệm và 50 tự luận trong ngân hàng đề; cả website có 160 trắc nghiệm và 70 tự luận.
+- Báo cáo điểm trắc nghiệm theo từng chương sau khi chấm; tiến độ làm đề trên trang danh sách.
+- V2 giữ nguyên mã đề 1–2 và khóa localStorage để bảo toàn điểm cũ.
 - Lộ trình 28 buổi, sổ tay công thức, 5 minh họa tương tác.
 - Tiến độ và điểm trắc nghiệm tốt nhất lưu trong localStorage theo thiết bị/trình duyệt.
 - Đề tự biên soạn, không phải đề thi chính thức; chỉ phủ 5 chương, chưa phải cả năm.

@@ -16,6 +16,7 @@ function updateProgress(){
   $$(`[data-progress-label="${key}"]`).forEach(el=>el.textContent=`Đã học ${count}/${total} bài · ${value}%`);
  }
  $$('[data-best]').forEach(el=>{const key=el.dataset.best,score=get(`best.${key}`);el.textContent=score===null?'Chưa kiểm tra':`Điểm trắc nghiệm tốt nhất: ${score.correct}/${score.total} (${Math.round(score.correct/score.total*100)}%)`;});
+ $$('[data-exams-completed]').forEach(el=>{const count=Array.from({length:10},(_,i)=>get(`best.de-${i+1}`)).filter(Boolean).length;el.textContent=`${count}/10 đề đã chấm trắc nghiệm`;});
 }
 $$('[data-lesson]').forEach(box=>{box.checked=!!get('lesson.'+box.dataset.lesson,false);box.addEventListener('change',()=>{set('lesson.'+box.dataset.lesson,box.checked);updateProgress();});});
 $('[data-clear-progress]')?.addEventListener('click',()=>{if(confirm('Xóa toàn bộ tiến độ Toán 11 trên thiết bị này?')){clear();$$('[data-lesson]').forEach(box=>box.checked=false);updateProgress();}});
@@ -29,10 +30,11 @@ function updateExam(key){
  output.textContent=`Trắc nghiệm: ${raw.toFixed(2)} / 5 · Tự luận (tự chấm): ${points.toFixed(2)} / 5 · Tổng: ${(raw+points).toFixed(2)} / 10`;
 }
 $$('[data-quiz]').forEach(quiz=>{
- const key=quiz.dataset.quiz,questions=$$('[data-answer]',quiz),result=$('[data-result]',quiz);
+ const key=quiz.dataset.quiz,questions=$$('[data-answer]',quiz),result=$('[data-result]',quiz),report=$('[data-topic-report]',quiz);
+ function hideReport(){if(report){report.hidden=true;report.replaceChildren();}}
  function hideFeedback(q){$$('.opt',q).forEach(l=>l.classList.remove('correct','wrong'));const f=$('.feedback',q);f.hidden=true;f.classList.remove('good','bad');}
- function reset(){questions.forEach(q=>{hideFeedback(q);$$('input',q).forEach(el=>el.checked=false);});result.hidden=true;delete gradeScores[key];updateExam(key);}
- questions.forEach(q=>$$('input',q).forEach(el=>el.addEventListener('change',()=>{questions.forEach(hideFeedback);result.hidden=true;delete gradeScores[key];updateExam(key);})));
+ function reset(){questions.forEach(q=>{hideFeedback(q);$$('input',q).forEach(el=>el.checked=false);});result.hidden=true;hideReport();delete gradeScores[key];updateExam(key);}
+ questions.forEach(q=>$$('input',q).forEach(el=>el.addEventListener('change',()=>{questions.forEach(hideFeedback);result.hidden=true;hideReport();delete gradeScores[key];updateExam(key);})));
  $('[data-reset-quiz]',quiz)?.addEventListener('click',reset);
  $('[data-grade]',quiz)?.addEventListener('click',()=>{
   let correct=0,blank=0;
@@ -49,6 +51,15 @@ $$('[data-quiz]').forEach(quiz=>{
   result.hidden=false;result.textContent=`Kết quả: ${correct}/${total} (${percent}%) · Bỏ trống: ${blank}. ${advice}`;
   const old=get(`best.${key}`);if(!old||correct/total>old.correct/old.total)set(`best.${key}`,{correct,total});
   if(quiz.dataset.exam==='1'){gradeScores[key]=correct*0.5;updateExam(key);}
+  if(report){
+   report.replaceChildren();
+   const topics={};for(const q of questions){const topic=$('.tag',q)?.textContent.trim()||'Khác',item=topics[topic]??={correct:0,total:0};item.total++;if(Number($('input:checked',q)?.value)===Number(q.dataset.answer))item.correct++;}
+   const heading=document.createElement('h3');heading.textContent='Kết quả theo chương';report.append(heading);
+   const links={'Lượng giác':'luong-giac.html','Dãy số':'day-so-cap-so.html','Giới hạn':'gioi-han.html','Hình học':'quan-he-song-song.html','Thống kê':'thong-ke.html'};
+   const rows=document.createElement('div');rows.className='topic-report-rows';
+   for(const [topic,item] of Object.entries(topics)){const row=document.createElement('div');row.className='topic-report-row';const name=document.createElement('span');name.textContent=`${topic}: ${item.correct}/${item.total}`;row.append(name);if(item.correct<item.total&&links[topic]){const a=document.createElement('a');a.href=links[topic];a.textContent='Ôn lại';row.append(a);}else{const ok=document.createElement('span');ok.textContent='Đúng hết';row.append(ok);}rows.append(row);}report.append(rows);report.hidden=false;
+  }
+
   updateProgress();
  });
 });
